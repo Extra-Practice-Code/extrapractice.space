@@ -5,9 +5,11 @@
   <meta charset="utf-8">
   <title>Extra Practice</title>
   <meta name="description" content="Extra Practice is a space for working and learning in the North of Rotterdam, shared by six friends who are active in the field of art and design.">
-  <link href="style.css?v=1.4" rel="stylesheet">
+  <link href="style.css?v=1.5" rel="stylesheet">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="images/favicon.png" type="image/x-icon">
+  <link rel="preconnect" href="https://api.are.na" crossorigin>
+  <link rel="preconnect" href="https://assets.mailerlite.com">
 </head>
 
 <body>
@@ -31,7 +33,7 @@
                   A May afternoon at the studio
                 </div>
               </figcaption>
-              <img src="images/space.jpg" alt="A May afternoon at the studio" id="activity-image">
+              <img src="images/space.jpg" alt="A May afternoon at the studio" id="activity-image" decoding="async">
             </figure>
         </a>
 
@@ -84,7 +86,7 @@
       <div class="grid-3">
         <!-- Advertisements -->
         <figure id="ads" class="block-image">
-          <img src="images/ads/1_emma-s-advertisment-for-elliott.jpg" alt="Advertisement" id="ad-image">
+          <img src="images/ads/1_emma-s-advertisment-for-elliott.jpg" alt="Advertisement" id="ad-image" loading="lazy" decoding="async">
         </figure>
 
         <!-- Newsletter -->
@@ -127,7 +129,7 @@
               <div class="live-indicator">LIVE</div>
               <div class="tv-label">XP TV</div>
             </div>
-            <img src="" id="tv-image">
+            <img src="" id="tv-image" loading="lazy" decoding="async">
           </figure>
         </a>
       </div>
@@ -157,7 +159,7 @@
         <!-- Map -->
         <div class="block-image map">
            <p id="address">Linker Rottekade 5A, 3034 NT Rotterdam</p>
-           <iframe width="101%" height="101%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://www.openstreetmap.org/export/embed.html?bbox=4.488%2C51.934%2C4.493%2C51.937&amp;layer=mapnik&amp;marker=51.9354297%2C4.4904376" style="border: 0"></iframe>
+           <iframe width="101%" height="101%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=4.488%2C51.934%2C4.493%2C51.937&amp;layer=mapnik&amp;marker=51.9354297%2C4.4904376" style="border: 0"></iframe>
         </div>
       </div>
     </main>
