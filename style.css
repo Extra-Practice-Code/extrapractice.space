@@ -78,7 +78,7 @@ main {
   border: dashed #000 1px;
   border-radius: 10px;
 
-  overflow: scroll;
+  overflow: auto;
 }
 .block:hover {
   background-color: #ffd900;
