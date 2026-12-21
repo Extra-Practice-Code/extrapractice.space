@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Extra Shop | Thank you</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #f7f7f7;
+      color: black;
+      font-family: 'Arial Narrow', 'Franklin Gothic Medium', Arial, sans-serif, Helvetica, sans-serif;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    a {
+      color: #0000ee;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 20px;
+    }
+
+    footer {
+      background: yellow;
+    }
+
+    footer a {
+      color: black;
+    }
+
+    h1 {
+      margin: 0;
+      padding: 10px 20px;
+      background: yellow;
+      font-size: 40px;
+      text-wrap: balance;
+      font-weight: normal;
+      text-align: center;
+    }
+
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px;
+
+      overflow: hidden;
+    }
+
+    .gift {
+      --size: min(320px, 78vw);
+      position: relative;
+      width: var(--size);
+      height: var(--size);
+      margin: calc(var(--size) / 2 + 20px) 0;
+      border: 1px solid green;
+      perspective: 1400px;
+    }
+
+    .item {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      visibility: hidden;
+    }
+
+    .item h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: normal;
+    }
+
+    .item p {
+      margin: 4px 0 0;
+      font-size: 16px;
+    }
+
+    .item .maker {
+      font-style: italic;
+    }
+
+    .download {
+      margin-top: auto;
+      padding: 14px;
+      background: yellow;
+      color: black;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .flap {
+      position: absolute;
+      left: -1px;
+      right: -1px;
+      height: calc(50% + 1px);
+      background: #f7f7f7;
+      border: 1px solid green;
+      transform-style: preserve-3d;
+      transition: transform 1.1s ease-in-out, border-color 0s 0.55s;
+    }
+
+    .flap.top {
+      top: -1px;
+      transform-origin: top;
+      border-bottom-color: transparent;
+    }
+
+    .flap.bottom {
+      bottom: -1px;
+      transform-origin: bottom;
+      border-top-color: transparent;
+    }
+
+
+    .flap::before,
+    .flap::after {
+      content: "";
+      position: absolute;
+      background: #ff4600;
+      backface-visibility: hidden;
+    }
+
+    .flap::before {
+      top: 0;
+      bottom: 0;
+      left: calc(50% - 16px);
+      width: 32px;
+    }
+
+    .flap::after {
+      left: 0;
+      right: 0;
+      height: 16px;
+    }
+
+    .flap.top::after {
+      bottom: -1px;
+    }
+
+    .flap.bottom::after {
+      top: -1px;
+    }
+
+    .flap.top::before {
+      bottom: -1px;
+    }
+
+    .flap.bottom::before {
+      top: -1px;
+    }
+
+    .open-button {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: black;
+      font: inherit;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .holly {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      width: 40%;
+      transform: translate(-50%, -50%);
+    }
+
+    .tag {
+      position: absolute;
+      left: 50%;
+      top: 73%;
+      padding: 10px 14px;
+      background: #f7f7f7;
+      border: 1px solid black;
+      white-space: nowrap;
+      transform: translateX(-50%) rotate(-4deg);
+    }
+
+    .open-button:hover .tag {
+      background: yellow;
+    }
+
+
+    .opened .flap.top {
+      transform: rotateX(180deg);
+      border-bottom-color: green;
+    }
+
+    .opened .flap.bottom {
+      transform: rotateX(-180deg);
+      border-top-color: green;
+    }
+
+    .opened .open-button {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0s 0.3s;
+    }
+
+    .opened .item {
+      visibility: visible;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 30px;
+      }
+
+      footer {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .flap,
+      .open-button {
+        transition: none !important;
+      }
+    }
+  </style>
+  <noscript>
+    <style>
+      .flap,
+      .open-button {
+        display: none;
+      }
+
+      .item {
+        visibility: visible;
+      }
+    </style>
+  </noscript>
+</head>
+
+<body>
+
+
+  <h1>Thank you for supporting XP!</h1>
+  <main>
+    <div class="gift" id="gift">
+
+
+      <div class="item">
+        <img src="EP_artwork.png" alt="Master of None EP Artwork" size="(max-width: 100px) 100vw, 600px" width="100"
+          height="100">
+        <h2>Master of None EP</h2>
+        <p class="maker">by Jack Bardwell</p>
+        <p>ZIP with WAV files, 339.52 MB</p>
+
+
+        <a class="download" id="download" href="https://drive.proton.me/urls/F5H3PBNBBM#C7jQykwgQ72A">Download</a>
+      </div>
+
+
+      <div class="flap top"></div>
+      <div class="flap bottom"></div>
+
+      <button class="open-button" id="open" type="button">
+        <img class="holly" src="holly.gif" alt="">
+        <span class="tag">Open gift</span>
+      </button>
+    </div>
+  </main>
+
+  <footer>
+    <span>
+      <a href="https://extrapractice.space">Extra Practice</a></span>
+    <a href="mailto:mail@extrapractice.space?subject=Download">Download not working?</a>
+  </footer>
+
+  <script>
+    var gift = document.getElementById('gift');
+    var download = document.getElementById('download');
+
+
+    var link = location.hash.slice(1);
+    if (link.indexOf('https://drive.proton.me/') === 0) {
+      download.href = link;
+    }
+
+    document.getElementById('open').addEventListener('click', function () {
+      gift.classList.add('opened');
+      setTimeout(function () { download.focus({ preventScroll: true }); }, 1100);
+    });
+  </script>
+
+</body>
+
+</html>
